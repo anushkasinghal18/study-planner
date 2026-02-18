@@ -29,19 +29,21 @@ const AddSubjects = () => {
         <Layout>
             <div className="flex items-center gap-4 mb-8">
                 <Button variant="ghost" size="icon" onClick={() => navigate('/')}>
-                    <ArrowLeft size={20} />
+                    <ArrowLeft size={20} className="text-pastel-text dark:text-neon-text" />
                 </Button>
-                <h1 className="text-3xl font-bold text-textDark">Add Subjects</h1>
+                <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-pastel-primary to-pastel-secondary dark:from-neon-primary dark:to-neon-secondary">
+                    Add Subjects
+                </h1>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {/* Form Section */}
                 <div>
-                    <Card className="bg-white">
+                    <Card>
                         <h2 className="text-xl font-bold mb-6">New Subject Details</h2>
                         <form onSubmit={handleAddSubject} className="space-y-4">
                             <div>
-                                <label className="block text-sm font-medium text-textDark mb-1">Subject Name</label>
+                                <label className="block text-sm font-medium mb-1 opacity-80">Subject Name</label>
                                 <Input
                                     placeholder="e.g. Database Management Systems"
                                     value={newSubject.name}
@@ -51,19 +53,19 @@ const AddSubjects = () => {
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-sm font-medium text-textDark mb-1">Difficulty</label>
+                                    <label className="block text-sm font-medium mb-1 opacity-80">Difficulty</label>
                                     <select
-                                        className="flex h-12 w-full rounded-[10px] border border-gray-200 bg-white px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-all duration-200"
+                                        className="flex h-12 w-full rounded-xl border border-white/20 bg-white/50 dark:bg-black/20 px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pastel-primary dark:focus-visible:ring-neon-primary transition-all duration-200"
                                         value={newSubject.difficulty}
                                         onChange={(e) => setNewSubject({ ...newSubject, difficulty: e.target.value })}
                                     >
-                                        <option value="Easy">Easy</option>
-                                        <option value="Medium">Medium</option>
-                                        <option value="Hard">Hard</option>
+                                        <option value="Easy" className="text-black">Easy</option>
+                                        <option value="Medium" className="text-black">Medium</option>
+                                        <option value="Hard" className="text-black">Hard</option>
                                     </select>
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-textDark mb-1">Deadline</label>
+                                    <label className="block text-sm font-medium mb-1 opacity-80">Deadline</label>
                                     <Input
                                         type="date"
                                         value={newSubject.deadline}
@@ -83,8 +85,8 @@ const AddSubjects = () => {
                 {/* List Section */}
                 <div>
                     <div className="flex justify-between items-center mb-4">
-                        <h2 className="text-xl font-bold text-textDark">Added Subjects</h2>
-                        <span className="text-sm text-textLight">{subjects.length} subjects</span>
+                        <h2 className="text-xl font-bold">Added Subjects</h2>
+                        <span className="text-sm opacity-70">{subjects.length} subjects</span>
                     </div>
 
                     <div className="space-y-3">
@@ -97,17 +99,17 @@ const AddSubjects = () => {
                                     exit={{ opacity: 0, height: 0 }}
                                     layout
                                 >
-                                    <Card className="flex items-center justify-between py-3 px-4 bg-white border border-gray-100/50 hover:border-primary/20 transition-colors">
+                                    <Card className="flex items-center justify-between py-3 px-4 !bg-white/40 dark:!bg-white/5 border border-white/20 hover:border-pastel-primary/50 dark:hover:border-neon-primary/50">
                                         <div>
-                                            <h3 className="font-semibold text-textDark">{subject.name}</h3>
+                                            <h3 className="font-semibold">{subject.name}</h3>
                                             <div className="flex gap-3 text-xs mt-1">
-                                                <span className={`px-2 py-0.5 rounded-full ${subject.difficulty === 'Hard' ? 'bg-red-50 text-red-500' :
-                                                        subject.difficulty === 'Medium' ? 'bg-orange-50 text-orange-500' :
-                                                            'bg-green-50 text-green-500'
+                                                <span className={`px-2 py-0.5 rounded-full ${subject.difficulty === 'Hard' ? 'bg-red-100 text-red-600 dark:bg-red-500/20 dark:text-red-400' :
+                                                    subject.difficulty === 'Medium' ? 'bg-orange-100 text-orange-600 dark:bg-orange-500/20 dark:text-orange-400' :
+                                                        'bg-green-100 text-green-600 dark:bg-green-500/20 dark:text-green-400'
                                                     }`}>
                                                     {subject.difficulty}
                                                 </span>
-                                                <span className="text-textLight">Due: {subject.deadline}</span>
+                                                <span className="opacity-70">Due: {subject.deadline}</span>
                                             </div>
                                         </div>
                                         <button
@@ -121,7 +123,7 @@ const AddSubjects = () => {
                             ))}
                         </AnimatePresence>
                         {subjects.length === 0 && (
-                            <div className="text-center py-10 text-gray-400 bg-gray-50 rounded-xl border border-dashed border-gray-200">
+                            <div className="text-center py-10 opacity-50 bg-gray-50/50 dark:bg-white/5 rounded-xl border border-dashed border-gray-300 dark:border-white/10">
                                 No subjects added yet
                             </div>
                         )}

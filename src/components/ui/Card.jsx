@@ -1,24 +1,22 @@
 import React from 'react';
 import { cn } from '../../lib/utils';
-import { motion } from 'framer-motion';
 
-const Card = React.forwardRef(({ className, children, hoverEffect = true, ...props }, ref) => {
+const Card = ({ children, className, onClick }) => {
     return (
-        <motion.div
-            ref={ref}
+        <div
+            onClick={onClick}
             className={cn(
-                'bg-card rounded-xl p-4 shadow-soft border border-gray-100',
+                "rounded-2xl p-6 transition-all duration-300",
+                "bg-pastel-card/50 dark:bg-neon-card", // Adaptive background
+                "backdrop-blur-xl border border-white/20 dark:border-white/10", // Glassmorphism
+                "shadow-soft dark:shadow-none hover:shadow-lg dark:hover:shadow-neon", // Hover glow
+                "text-pastel-text dark:text-neon-text",
                 className
             )}
-            whileHover={hoverEffect ? { y: -5, boxShadow: '0 12px 24px rgba(0, 0, 0, 0.1)' } : {}}
-            transition={{ duration: 0.2 }}
-            {...props}
         >
             {children}
-        </motion.div>
+        </div>
     );
-});
-
-Card.displayName = 'Card';
+};
 
 export default Card;
